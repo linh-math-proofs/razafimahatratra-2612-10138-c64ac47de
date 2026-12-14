@@ -11,10 +11,10 @@ abstract: "We prove Conjecture 4.1 and answer Question 4.2 of Razafimahatratra (
 license: "Apache-2.0"
 repository-code: "https://github.com/linh-math-proofs/razafimahatratra-2612-10138-c64ac47de"
 date-released: "2026-12-11"
-doi: "10.5281/zenodo.25031503"
+doi: "10.5281/zenodo.25031502"
 identifiers:
   - type: doi
-    value: "10.5281/zenodo.25031503"
+    value: "10.5281/zenodo.25031502"
     description: "Zenodo Concept DOI (always resolves to the latest version)"
 keywords:
   - "mathematics"

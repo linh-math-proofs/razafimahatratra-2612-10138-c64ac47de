@@ -1,13 +1,14 @@
 # Non-diagonalizability of Razafimahatratra's Cayley digraphs on PSL₂(q) × PSL₂(q)
 
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
-**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25031503](https://doi.org/10.5281/zenodo.25031503)  
+**Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25031502](https://doi.org/10.5281/zenodo.25031502)  
 **Source Problem:** [arXiv:2612.10138](https://arxiv.org/abs/2612.10138)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
 
 We prove Conjecture 4.1 and answer Question 4.2 of Razafimahatratra (arXiv:2612.10138) in full generality. For every odd prime power q ≡ 3 (mod 4), the arc-transitive Cayley digraph Γ_q = Cay(PSL₂(q) × PSL₂(q), C_q) (which is vertex-primitive for q > 3) has a non-diagonalizable adjacency matrix over ℂ. Moreover, 0 is an eigenvalue of Γ_q and of the reduced permutation-module matrix B_q = (Φ ⊗ Φ)(C_q), with rank(B_q) - rank(B_q²) ≥ q and an explicit vector f ∈ ℂ^{G_q × G_q} satisfying A_{Γ_q} f ≠ 0 and A_{Γ_q}² f = 0. Together with Razafimahatratra's arc-transitivity and vertex-primitivity theorems, this yields a genuine non-product infinite family of non-diagonalizable vertex-primitive arc-transitive digraphs. The proof is completely elementary: lifting the reduced operator to a two-dimensional PSL₂(q)-invariant zero-marginal subspace of ℂ^{PG₁(q)³}, cyclic A₃-symmetry collapses the three branches of C_q into one operator, coordinate-swap symmetry relates the operator to its adjoint, and an odd-cubic quadratic character sum produces a nilpotent 2 × 2 block whose third-coordinate slices yield q linearly independent Jordan chains for 0.
 
 - **Axioms.** Every verified theorem depends only on Lean's three standard axioms (`propext`, `Classical.choice`, `Quot.sound`). There is no `sorry`, no `native_decide`, and no custom axiom in any proof module (`Defs.lean`, `Solution.lean`, and helper modules); `Challenge.lean` holds `sorry` stubs by design as the challenge specification.
+- **Versions.** Lean `v4.35.0` (`leanprover/lean4:v4.35.0`) and Mathlib `56a005855ea17e0b0958f73ec801ae140b0a1679`.
 - **Size.** 8 Lean modules (4,711 lines total), including the 137-line standalone specification [`Challenge.lean`](Challenge.lean).
 
 ## What is proved
@@ -55,13 +56,15 @@ See [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) for the verbatim specification, module 
 ## How to verify
 
 **Prerequisites:**
-- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
+- **Lean / elan:** Install [elan](https://github.com/leanprover/elan) (automatically selects `leanprover/lean4:v4.35.0` from `lean-toolchain`). Allow ~7 GB of disk space for the prebuilt Mathlib `.olean` cache.
 - **Comparator (optional full replay):** On Linux, `lake comparator --paranoid` uses `bubblewrap` (`bwrap`, e.g. `sudo apt install bubblewrap`).
 - **Python 3.10+:** Install required packages: `pip install galois numpy python-flint`.
 
 ```bash
 git clone https://github.com/linh-math-proofs/razafimahatratra-2612-10138-c64ac47de
 cd razafimahatratra-2612-10138-c64ac47de
+lake exe cache get   # fetch prebuilt Mathlib .olean files
+lake build
 lake env lean --stdin <<< $'import Solution\n#print axioms Razafimahatratra2612.main_target'
 lake comparator --paranoid   # independent kernel & spec-equivalence check (Linux + bwrap)
 python3 -m pip install galois numpy python-flint
@@ -80,6 +83,7 @@ python3 scripts/verify_alt.py
 | [`ConnSetStructure.lean`](ConnSetStructure.lean), [`CubicTraceZero.lean`](CubicTraceZero.lean), [`FieldPrelims.lean`](FieldPrelims.lean), [`PSL2Action.lean`](PSL2Action.lean), [`ReducedOperator.lean`](ReducedOperator.lean) | Supporting Lean 4 proof modules |
 | [`comparator.json`](comparator.json) | Comparator target declarations and permitted axiom list |
 | [`formalization.yaml`](formalization.yaml) | Machine-readable formalization metadata (Palomar / Mathlib initiative schema v0.4) |
+| `lean-toolchain`, `lakefile.toml`, `lake-manifest.json` | Pinned Lean toolchain and Mathlib dependency versions |
 | [`REVIEW_GUIDE.md`](REVIEW_GUIDE.md) | Human review guide: verbatim specification, module map, anti-cheating scan, and trust base |
 | [`scripts/verify_alt.py`](scripts/verify_alt.py) | Independent standalone verification script(s) |
 | [`CITATION.cff`](CITATION.cff), [`LICENSE`](LICENSE) | Citation metadata and Apache-2.0 license |
@@ -87,8 +91,8 @@ python3 scripts/verify_alt.py
 ## Trust base
 
 You trust:
-- the Lean `4` kernel;
-- Mathlib and its pinned dependencies in `lake-manifest.json`;
+- the Lean `v4.35.0` kernel;
+- Mathlib (`56a005855ea1`) and its pinned dependencies in `lake-manifest.json`;
 - [`Challenge.lean`](Challenge.lean) (or the top-level theorem statements) and the Mathlib definitions it uses.
 
 All proof modules are compiled from source and checked by Lean's kernel.
@@ -110,7 +114,7 @@ Citation metadata is also provided in [`CITATION.cff`](CITATION.cff):
   author       = {Linh V. H. Le},
   title        = {Non-diagonalizability of Razafimahatratra's Cayley digraphs on PSL₂(q) × PSL₂(q)},
   year         = {2026},
-  doi          = {10.5281/zenodo.25031503},
-  url          = {https://doi.org/10.5281/zenodo.25031503}
+  doi          = {10.5281/zenodo.25031502},
+  url          = {https://doi.org/10.5281/zenodo.25031502}
 }
 ```
