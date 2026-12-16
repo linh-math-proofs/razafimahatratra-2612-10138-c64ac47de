@@ -1,9 +1,17 @@
 # Non-diagonalizability of Razafimahatratra's Cayley digraphs on PSL₂(q) × PSL₂(q)
 
+[![Palomar Mechanical Preflight](https://github.com/linh-math-proofs/razafimahatratra-2612-10138-c64ac47de/actions/workflows/palomar-preflight.yml/badge.svg)](https://github.com/linh-math-proofs/razafimahatratra-2612-10138-c64ac47de/actions/workflows/palomar-preflight.yml)
+
 **Author:** Linh V. H. Le (ORCID: [0009-0009-4743-5806](https://orcid.org/0009-0009-4743-5806))  
 **Zenodo Archive (Concept DOI):** [https://doi.org/10.5281/zenodo.25031502](https://doi.org/10.5281/zenodo.25031502)  
 **Source Problem:** [arXiv:2612.10138](https://arxiv.org/abs/2612.10138)  
 **Read:** [Overview](OVERVIEW.pdf) · [Research Note](RESEARCH_NOTE.pdf) · [Review Guide](REVIEW_GUIDE.md)
+
+## Quick Idea (Overview)
+
+[![Research Overview](OVERVIEW.png)](OVERVIEW.pdf)
+
+**Download:** [Overview PDF](https://github.com/linh-math-proofs/razafimahatratra-2612-10138-c64ac47de/raw/main/OVERVIEW.pdf) · [Research Note PDF](https://github.com/linh-math-proofs/razafimahatratra-2612-10138-c64ac47de/raw/main/RESEARCH_NOTE.pdf) · [Preview PDFs on Zenodo](https://doi.org/10.5281/zenodo.25031502)
 
 We prove Conjecture 4.1 and answer Question 4.2 of Razafimahatratra (arXiv:2612.10138) in full generality. For every odd prime power q ≡ 3 (mod 4), the arc-transitive Cayley digraph Γ_q = Cay(PSL₂(q) × PSL₂(q), C_q) (which is vertex-primitive for q > 3) has a non-diagonalizable adjacency matrix over ℂ. Moreover, 0 is an eigenvalue of Γ_q and of the reduced permutation-module matrix B_q = (Φ ⊗ Φ)(C_q), with rank(B_q) - rank(B_q²) ≥ q and an explicit vector f ∈ ℂ^{G_q × G_q} satisfying A_{Γ_q} f ≠ 0 and A_{Γ_q}² f = 0. Together with Razafimahatratra's arc-transitivity and vertex-primitivity theorems, this yields a genuine non-product infinite family of non-diagonalizable vertex-primitive arc-transitive digraphs. The proof is completely elementary: lifting the reduced operator to a two-dimensional PSL₂(q)-invariant zero-marginal subspace of ℂ^{PG₁(q)³}, cyclic A₃-symmetry collapses the three branches of C_q into one operator, coordinate-swap symmetry relates the operator to its adjoint, and an odd-cubic quadratic character sum produces a nilpotent 2 × 2 block whose third-coordinate slices yield q linearly independent Jordan chains for 0.
 
