@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Non-diagonalizability of Razafimahatratra's Cayley digraphs on PSL₂(q) × PSL₂(q)"
-  description: "We prove Conjecture 4.1 and answer Question 4.2 of Razafimahatratra (arXiv:2612.10138) in full generality. For every odd prime power q ≡ 3 (mod 4), the arc-transitive Cayley digraph Γ_q = Cay(PSL₂(q) × PSL₂(q), C_q) (which is vertex-primitive for q > 3) has a non-diagonalizable adjacency matrix over ℂ. Moreover, 0 is an eigenvalue of Γ_q and of the reduced permutation-module matrix B_q = (Φ ⊗ Φ)(C_q), with rank(B_q) - rank(B_q²) ≥ q and an explicit vector f ∈ ℂ^(G_q × G_q) satisfying A_Γ_q f ≠ 0 and A_Γ_q² f = 0. Together with Razafimahatratra's arc-transitivity and vertex-primitivity theorems, this yields a genuine non-product infinite family of non-diagonalizable vertex-primitive arc-transitive digraphs. The proof is completely elementary: lifting the reduced operator to a two-dimensional PSL₂(q)-invariant zero-marginal subspace of ℂ^(PG₁(q)³), cyclic A₃-symmetry collapses the three branches of C_q into one operator, coordinate-swap symmetry relates the operator to its adjoint, and an odd-cubic quadratic character sum produces a nilpotent 2 × 2 block whose third-coordinate slices yield q linearly independent Jordan chains for 0."
+  description: "The compared Lean 4 theorem Razafimahatratra2612.main_target (with answer = true) formally establishes Conjecture 4.1 of Razafimahatratra (arXiv:2612.10138) in full generality: for every odd prime power q ≡ 3 (mod 4) (quantified over all finite fields F with |F| ≡ 3 (mod 4)), the Cayley digraph Γ_q = Cay(PSL₂(q) × PSL₂(q), C_q) has a non-diagonalizable adjacency matrix over ℂ, witnessed internally in Lean by an explicit pullback vector f ∈ ℂ^(G_q × G_q) satisfying A_Γ_q f ≠ 0 and A_Γ_q² f = 0 (which also certifies that 0 is an eigenvalue). Separately, the companion Research Note (RESEARCH_NOTE.pdf) gives an elementary prose proof of the three-point lift on ℂ^(PG₁(q)³) and the rank-drop bound rank(B_q) - rank(B_q²) ≥ q for Question 4.2 (not formalized in Lean), and cites Razafimahatratra's arc-transitivity and vertex-primitivity theorems (for q > 3) to conclude that {Γ_q} is a genuine non-product infinite family of non-diagonalizable vertex-primitive arc-transitive digraphs."
   authors:
     - "Linh V. H. Le"
   license: "Apache-2.0"
@@ -31,13 +31,13 @@ sources:
     type: "paper"
     location: "https://arxiv.org/abs/2612.10138"
     relationship: "background"
-    note: "Poses Conjecture 4.1 (non-diagonalizability of Γ_q for every odd prime power q ≡ 3 (mod 4)) and Question 4.2 (whether 0 is an eigenvalue with rank(B_q) - rank(B_q²) ≥ q), both resolved here."
+    note: "Poses Conjecture 4.1 (non-diagonalizability of Γ_q for every odd prime power q ≡ 3 (mod 4), formally established by the compared Lean theorem Razafimahatratra2612.main_target) and Question 4.2 (whether 0 is an eigenvalue with rank(B_q) - rank(B_q²) ≥ q, whose rank-drop bound is proved in prose in the companion Research Note and is not formalized in Lean)."
     license: "unknown"
 
 related_formalizations: []
 
 status:
-  scope: "Proves RazafimahatratraConjecture (Conjecture 4.1 of arXiv:2612.10138) in full generality: for every finite field F with |F| ≡ 3 (mod 4) (capturing all odd prime powers q ≡ 3 (mod 4), including q = 3), the Cayley digraph Γ_q = Cay(PSL₂(F) × PSL₂(F), C_q) has a non-diagonalizable adjacency matrix over ℂ, witnessed by an explicit pullback vector f with A_{Γ_q} f ≠ 0 and A_{Γ_q}² f = 0."
+  scope: "The compared Lean 4 theorem Razafimahatratra2612.main_target (with answer = true) formally establishes RazafimahatratraConjecture (Conjecture 4.1 of arXiv:2612.10138) in full generality: for every finite field F with |F| ≡ 3 (mod 4) (capturing all odd prime powers q ≡ 3 (mod 4), including q = 3), the Cayley digraph Γ_q = Cay(PSL₂(F) × PSL₂(F), C_q) has a non-diagonalizable adjacency matrix over ℂ, constructed internally via an explicit pullback witness f with A_Γ_q f ≠ 0 and A_Γ_q² f = 0 (showing 0 is an eigenvalue). Not formalized in Lean: the three-point lift on ℂ^(PG₁(q)³) and the rank-drop bound rank(B_q) - rank(B_q²) ≥ q for Question 4.2 are proved in prose in the companion Research Note (RESEARCH_NOTE.pdf), and arc-transitivity / vertex-primitivity (for q > 3) are cited from Razafimahatratra (arXiv:2612.10138)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -49,17 +49,17 @@ automation:
   methods:
     - method: "agent"
       models:
-        - "Gemini (Google DeepMind)"
-        - "Claude (Anthropic)"
-      framework: "AI-assisted theorem proving and Lean 4 formalization"
-      tool_setup: "AI-assisted proof search, computational verification, and Lean 4 formalization verified with lake build, leanchecker, and Comparator."
+        - "Gemini 4 Neon (Google DeepMind)"
+        - "Gemini 4 Carbon (Google DeepMind)"
+      framework: "AI-assisted mathematical proof discovery, simplification, Lean 4 formalization, and exposition"
+      tool_setup: "Gemini 4 Neon (Google DeepMind) produced the initial mathematical proof, conducted adversarial proof auditing, authored the Lean 4 specification and proof modules, and drafted and reviewed the companion Research Note and Overview; Gemini 4 Carbon (Google DeepMind) developed the simplified elementary three-point lift proof presented in the companion Research Note (with Gemini 4 Neon assisting on literature and verification probes). Claude (Anthropic) was not used. Independently verified via lake build, leanchecker, and lake comparator --paranoid."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "Linux workstation"
       prompting_notes: "n/a"
   spend_usd: "not tracked"
-  notes: "Language model Gemini 4 Neon assisted with proof search, simplification, Lean formalization, and exposition; independently verified via lake build, leanchecker, and Comparator using only standard axioms."
+  notes: "Gemini 4 Neon (Google DeepMind) did the substantive work on the initial mathematical proof, adversarial proof audit, Lean 4 specification and full proof formalization (Challenge.lean, Defs.lean, Solution.lean, and helper modules), and drafting and reviewing the companion Research Note (RESEARCH_NOTE.tex) and Overview (OVERVIEW.tex). Gemini 4 Carbon (Google DeepMind) developed the simplified elementary three-point lift proof presented in the companion Research Note (with Gemini 4 Neon assisting on literature and verification probes). Claude (Anthropic) was not used at any stage of the proof, formalization, or exposition; an earlier boilerplate template listing of Claude in formalization.yaml has been removed. All Lean results were independently verified via lake build, leanchecker, and lake comparator --paranoid using only standard axioms."
 
 fidelity:
   divergences: "None for Conjecture 4.1: RazafimahatratraConjecture quantifies over all finite fields F with |F| ≡ 3 (mod 4), matching all odd prime powers q ≡ 3 (mod 4) verbatim. Internally, the Lean proof works on the R = ∞ slice U₂ = span(ePlus, eMinus) ⊂ ℚ^{PG₁(F)²} of the Research Note's 3-point space 𝒵 = span(σ, κ) ⊂ ℂ^{PG₁(F)³}, producing the exact same witness f = pullback (ePlus F) = π*(σ_∞) with A_{Γ_q} f ≠ 0 and A_{Γ_q}² f = 0."
@@ -73,10 +73,10 @@ review:
 alignment:
   namespace: "Razafimahatratra2612"
   statements:
-    - source: "Non-diagonalizability of Razafimahatratra's Cayley digraphs on PSL₂(q) × PSL₂(q)"
+    - source: "Conjecture 4.1 of Razafimahatratra (arXiv:2612.10138): non-diagonalizability of Γ_q = Cay(PSL₂(q) × PSL₂(q), C_q) over ℂ for every odd prime power q ≡ 3 (mod 4)"
       lean: "Razafimahatratra2612.main_target"
       module: "Challenge"
       status: "proved"
-      note: "Mechanically checked in Lean 4 via Comparator."
+      note: "Mechanically checked in Lean 4 via Comparator (with Razafimahatratra2612.answer = true). Establishes Conjecture 4.1; Question 4.2's rank-drop bound rank(B_q) - rank(B_q²) ≥ q is proved in prose in the companion Research Note (RESEARCH_NOTE.pdf) and is not formalized in Lean."
 
 acknowledgements: "Built on Lean 4 and Mathlib."
